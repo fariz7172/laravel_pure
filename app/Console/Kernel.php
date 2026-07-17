@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Mengecek status koneksi device gates setiap menit
+        $schedule->command('device:ping')->everyMinute()->withoutOverlapping();
     }
 
     /**
